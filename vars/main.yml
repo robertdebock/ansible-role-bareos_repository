@@ -14,7 +14,8 @@ _bareos_repository_url:
     Fedora: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/{{ ansible_facts['distribution'] }}_{{ ansible_facts['distribution_major_version'] }}"
     RedHat: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/EL_{{ ansible_facts['distribution_major_version'] }}"
     Suse: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/SUSE_{{ ansible_facts['distribution_major_version'] }}"
-    Ubuntu: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/xUbuntu_{{ ansible_facts['distribution_version'] }}"
+    # The community repository dropped the "x" in the Ubuntu directories (the subscription repository still has it).
+    Ubuntu: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/Ubuntu_{{ ansible_facts['distribution_version'] }}"
   subscription:
     default: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/{{ bareos_repository_version }}/{{ ansible_facts['distribution'] }}_{{ ansible_facts['distribution_major_version'] }}"
     Fedora: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/{{ bareos_repository_version }}/{{ ansible_facts['distribution'] }}_{{ ansible_facts['distribution_major_version'] }}"
